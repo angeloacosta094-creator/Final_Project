@@ -1,0 +1,981 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelo Ghistz | Portfolio</title>
+    <meta name="description" content="Portfolio of Angelo Acosta (Ghistz), a BSIT student at Cavite State University Silang.">
+    <meta name="author" content="Angelo Acosta">
+   
+    
+    <meta property="og:title" content="Angelo Ghistz | Portfolio">
+    <meta property="og:description" content="BSIT student at Cavite State University Silang. See my projects.">
+    <meta property="og:image" content="https://angeloacosta094-creator.github.io/image/avatar.png">
+    <meta property="og:url" content="https://angeloacosta094-creator.github.io/">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Fonts: Chakra Petch (headings, may "tech/gaming" na dating) + Manrope (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== (MGA KULAY AT SETTINGS) ===== */
+        :root {
+            --blue: #00bfff;          /* main color */
+            --blue-soft: rgba(0, 191, 255, 0.12);
+            --blue-line: rgba(0, 191, 255, 0.35);
+            --navy: #0a1a2f;          /* background */
+            --navy-deep: #06111f;
+            --panel: #0f2440;         /* kulay ng mga box */
+            --text: #e8f4fb;
+            --muted: #8ba6bd;
+            --head: "Chakra Petch", Arial, sans-serif;
+            --body: "Manrope", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* para hindi matakpan ng header ang title */
+        }
+
+        body {
+            font-family: var(--body);
+            color: var(--text);
+            line-height: 1.6;
+            /* grid lines sa background, parang blueprint / HUD */
+            background-color: var(--navy);
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(0, 191, 255, 0.10), transparent 45%),
+                linear-gradient(rgba(0, 191, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 191, 255, 0.04) 1px, transparent 1px);
+            background-size: auto, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+
+        a { color: inherit; }
+
+        /* Kapag ginamit ang keyboard (Tab), may makikitang outline */
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        /* ===== HEADER / NAVIGATION ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(6, 17, 31, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--blue-line);
+        }
+
+        .logo {
+            font-family: var(--head);
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span { color: var(--blue); }
+
+        .navbar {
+            display: flex;
+            gap: 6px;
+        }
+
+        .navbar a {
+            font-family: var(--head);
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .navbar a:hover { color: var(--blue); }
+
+        .navbar a.active {
+            color: var(--navy);
+            background: var(--blue);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--blue-line);
+            color: var(--blue);
+            font-size: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* ===== PANGKALAHATANG SECTION ===== */
+        section {
+            padding: 110px 8% 80px;
+        }
+
+        .section-title {
+            font-family: var(--head);
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 44px;
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hud {
+            position: relative;
+        }
+
+        .hud::before,
+        .hud::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: var(--blue);
+            border-style: solid;
+            pointer-events: none;
+        }
+
+        .hud::before {
+            top: -1px;
+            left: -1px;
+            border-width: 3px 0 0 3px;
+        }
+
+        .hud::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 3px 3px 0;
+        }
+
+        /* ===== HOME SECTION ===== */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .home .wrap {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .status::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #3ee089;
+            box-shadow: 0 0 10px #3ee089;
+        }
+
+        .home h2 {
+            font-family: var(--head);
+            font-size: 26px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .home h1 {
+            font-family: var(--head);
+            font-size: clamp(64px, 11vw, 128px);
+            font-weight: 700;
+            line-height: 0.95;
+            color: var(--blue);
+            text-shadow: 0 0 40px rgba(0, 191, 255, 0.35);
+            margin: 6px 0 22px;
+        }
+
+        .home p {
+            font-size: 18px;
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            font-family: var(--head);
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid var(--blue);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-main {
+            background: var(--blue);
+            color: var(--navy);
+        }
+
+        .btn-main:hover {
+            background: white;
+            border-color: white;
+        }
+
+        .btn-ghost {
+            color: var(--blue);
+        }
+
+        .btn-ghost:hover {
+            background: var(--blue-soft);
+        }
+
+        /* Player card sa kanan ng home */
+        .player-card {
+            background: var(--panel);
+            border: 1px solid var(--blue-line);
+            padding: 28px;
+        }
+
+        .player-card .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;    
+            object-fit: cover;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .player-card h3 {
+            font-family: var(--head);
+            font-size: 22px;
+        }
+
+        .player-card .role {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            margin-bottom: 14px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .stat-top span:last-child { color: var(--blue); font-weight: 700; }
+
+        .bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--blue);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--blue);
+            width: 0;
+            animation: fill 1.2s ease-out 0.3s forwards;
+        }
+
+        @keyframes fill {
+            to { width: var(--w); }
+        }
+
+        /* ===== PLATFORMS ===== */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .platform-link {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 24px;
+            background: var(--panel);
+            border: 1px solid var(--blue-line);
+            border-radius: 6px;
+            text-decoration: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .platform-link i {
+            font-size: 30px;
+            color: var(--blue);
+        }
+
+        .platform-link strong {
+            font-family: var(--head);
+            font-size: 20px;
+        }
+
+        .platform-link span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .platform-link:hover {
+            border-color: var(--blue);
+            background: #12304f;
+        }
+
+        /* ===== FAVORITES (parang loadout sa laro) ===== */
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--blue-line);
+            background: var(--panel);
+        }
+
+        .fav-item {
+            padding: 30px 24px;
+            border-right: 1px solid var(--blue-line);
+        }
+
+        .fav-item:last-child { border-right: none; }
+
+        .fav-item i {
+            font-size: 22px;
+            color: var(--blue);
+            margin-bottom: 14px;
+        }
+
+        .fav-label {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .fav-value {
+            font-family: var(--head);
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .swatch {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--blue);
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+        /* ===== EDUCATION (timeline) ===== */
+        .timeline {
+            position: relative;
+            padding-left: 34px;
+            max-width: 720px;
+        }
+
+        /* linya sa kaliwa */
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: var(--blue-line);
+        }
+
+        .edu-item {
+            position: relative;
+            margin-bottom: 34px;
+        }
+
+        .edu-item:last-child { margin-bottom: 0; }
+
+        /* bilog sa timeline */
+        .edu-item::before {
+            content: "";
+            position: absolute;
+            left: -34px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--navy);
+            border: 2px solid var(--blue);
+        }
+
+        .edu-item.current::before {
+            background: var(--blue);
+            box-shadow: 0 0 14px var(--blue);
+        }
+
+        .year {
+            font-family: var(--head);
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .edu-item h3 {
+            font-family: var(--head);
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 2px 0;
+        }
+
+        .edu-item p { color: var(--muted); }
+
+        /* ===== HOBBIES ===== */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--panel);
+            border: 1px solid var(--blue-line);
+            border-radius: 6px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .game-card .thumb {
+            height: 150px;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: var(--navy-deep);
+            border-bottom: 1px solid var(--blue-line);
+        }
+
+        .game-card img {
+            max-width: 100%;
+            max-height: 110px;
+            object-fit: contain;
+        }
+
+        .game-card .info { padding: 20px; }
+
+        .game-card .platform-tag {
+            font-size: 13px;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .game-card h3 {
+            font-family: var(--head);
+            font-size: 22px;
+            margin: 2px 0 6px;
+        }
+
+        .game-card p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .game-card:hover {
+            border-color: var(--blue);
+            box-shadow: 0 0 24px rgba(0, 191, 255, 0.25);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 40px;
+            background: var(--panel);
+            border: 1px solid var(--blue-line);
+            padding: 40px;
+        }
+
+        .contact-info h3 {
+            font-family: var(--head);
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-info a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .contact-form .full { grid-column: 1 / -1; }
+
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: var(--navy-deep);
+            border: 1px solid var(--blue-line);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+        }
+
+        .send-btn {
+            justify-self: start;
+            padding: 13px 30px;
+            background: var(--blue);
+            color: var(--navy);
+            font-family: var(--head);
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .send-btn:hover { background: white; }
+
+        #formStatus {
+            grid-column: 1 / -1;
+            font-size: 14px;
+            color: #3ee089;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 8%;
+            color: var(--muted);
+            font-size: 14px;
+            border-top: 1px solid var(--blue-line);
+        }
+
+        /* Para sa mga ayaw ng animation (accessibility) */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .bar i { animation: none; width: var(--w); }
+        }
+
+        /* ===== PARA SA TABLET ===== */
+        @media (max-width: 900px) {
+            .home .wrap { grid-template-columns: 1fr; }
+            .platform-grid { grid-template-columns: repeat(2, 1fr); }
+            .fav-grid { grid-template-columns: repeat(2, 1fr); }
+            .fav-item:nth-child(2) { border-right: none; }
+            .fav-item:nth-child(-n+2) { border-bottom: 1px solid var(--blue-line); }
+            .games-grid { grid-template-columns: 1fr 1fr; }
+            .contact-box { grid-template-columns: 1fr; }
+        }
+
+        /* ===== PARA SA CELLPHONE ===== */
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+
+            .navbar {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                padding: 12px 8%;
+                background: var(--navy-deep);
+                border-bottom: 1px solid var(--blue-line);
+            }
+
+            .navbar.open { display: flex; }
+
+            .navbar a { padding: 12px 14px; }
+
+            section { padding: 100px 6% 60px; }
+
+            .section-title { font-size: 34px; }
+
+            .games-grid,
+            .contact-form { grid-template-columns: 1fr; }
+
+            .contact-box { padding: 26px; }
+        }
+
+        @media (max-width: 480px) {
+            .platform-grid,
+            .fav-grid { grid-template-columns: 1fr; }
+            .fav-item { border-right: none; border-bottom: 1px solid var(--blue-line); }
+            .fav-item:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+        <a href="#home" class="logo">Angelo <span>Ghistz</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="active">Home</a>
+            <a href="#platform">Platforms</a>
+            <a href="#favorite">Favorite</a>
+            <a href="#education">Education</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+    <!-- HOME -->
+    <section class="home" id="home">
+        <div class="wrap">
+            <div class="home-content">
+                <p class="status">2nd year BSIT student · Cavite</p>
+                <h2>Hello, I'm</h2>
+                <h1>Angelo</h1>
+                <p>
+                    I am an IT student who enjoys learning about technology
+                    and creating websites. This portfolio shows my skills,
+                    projects, and the things I have learned.
+                </p>
+                <div class="btn-row">
+                    <a href="#platform" class="btn btn-main">See my platforms</a>
+                    <a href="#contact" class="btn btn-ghost">Contact me</a>
+                </div>
+            </div>
+
+            <!-- Player card: palitan mo ang numbers sa --w (0% hanggang 100%) -->
+            <div class="player-card hud">
+                <img class="avatar" src="image/avatar.png" alt="Angelo Acosta">
+                <h3>Angelo Acosta</h3>
+                <p class="role">About me</p>
+
+                <div class="stat">
+                    <div class="stat-top"><span>EXTRAVERT</span><span>80%</span></div>
+                    <div class="bar"><i style="--w: 80%"></i></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-top"><span>LEO</span><span>100%</span></div>
+                    <div class="bar"><i style="--w: 100%"></i></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-top"><span>FRIENDLY</span><span>90</span></div>
+                    <div class="bar"><i style="--w: 90%"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section id="platform">
+        <div class="wrap">
+            <h2 class="section-title">My platforms</h2>
+            <p class="section-sub">
+                Facebook, Instagram, and TikTok are where I share photos, videos, and daily activities.
+                GitHub is where I keep my coding projects and practice web development.
+            </p>
+
+            <div class="platform-grid">
+                <a class="platform-link" href="https://www.facebook.com/profile.php?id=100089966413842" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <strong>Facebook</strong>
+                    <span>Photos and updates</span>
+                </a>
+                <a class="platform-link" href="https://www.instagram.com/whoisjayloe/" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-instagram"></i>
+                    <strong>Instagram</strong>
+                    <span>@whoisjayloe</span>
+                </a>
+                <a class="platform-link" href="https://www.tiktok.com/@akxzhx" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-tiktok"></i>
+                    <strong>TikTok</strong>
+                    <span>@akxzhx</span>
+                </a>
+                <a class="platform-link" href="https://github.com/angeloacosta094-creator" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github"></i>
+                    <strong>GitHub</strong>
+                    <span>My coding projects</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorite">
+        <div class="wrap">
+            <h2 class="section-title">My favorites</h2>
+            <p class="section-sub">A few things about me, like a character loadout.</p>
+
+            <div class="fav-grid hud">
+                <div class="fav-item">
+                    <i class="fa-solid fa-palette"></i>
+                    <p class="fav-label">Color</p>
+                    <p class="fav-value">Blue <span class="swatch"></span></p>
+                </div>
+                <div class="fav-item">
+                    <i class="fa-solid fa-burger"></i>
+                    <p class="fav-label">Food</p>
+                    <p class="fav-value">Fries</p>
+                </div>
+                <div class="fav-item">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                    <p class="fav-label">Place</p>
+                    <p class="fav-value">Tagaytay</p>
+                </div>
+                <div class="fav-item">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <p class="fav-label">Number</p>
+                    <p class="fav-value">4</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="wrap">
+            <h2 class="section-title">My education</h2>
+            <p class="section-sub">From elementary up to college.</p>
+
+            <div class="timeline">
+                <div class="edu-item current">
+                    <p class="year">2025 – Present</p>
+                    <h3>Bachelor of Science in Information Technology (2nd year)</h3>
+                    <p>Cavite State University, Silang, Cavite</p>
+                </div>
+                <div class="edu-item">
+                    <p class="year">2023 – 2025</p>
+                    <h3>Senior High School</h3>
+                    <p>Philippine Christian University, Dasmariñas, Cavite</p>
+                </div>
+                <div class="edu-item">
+                    <p class="year">2019 – 2023</p>
+                    <h3>High School</h3>
+                    <p>West National High School</p>
+                </div>
+                <div class="edu-item">
+                    <p class="year">2014 – 2019</p>
+                    <h3>Elementary</h3>
+                    <p>Sta. Cruz Elementary School</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies">
+        <div class="wrap">
+            <h2 class="section-title">My hobbies</h2>
+            <p class="section-sub">Games I play in my free time.</p>
+
+            <div class="games-grid">
+                <a href="https://m.mobilelegends.com/" target="_blank" rel="noopener" class="game-card">
+                    <div class="thumb"><img src="image/Mobilelegends.png" alt="Mobile Legends logo"></div>
+                    <div class="info">
+                        <p class="platform-tag">Mobile</p>
+                        <h3>Mobile Legends</h3>
+                        <p>A mobile game I play with my friends.</p>
+                    </div>
+                </a>
+                <a href="https://crossfire.ph/" target="_blank" rel="noopener" class="game-card">
+                    <div class="thumb"><img src="image/crossfire.png" alt="CrossFire PH logo"></div>
+                    <div class="info">
+                        <p class="platform-tag">PC</p>
+                        <h3>CrossFire</h3>
+                        <p>An FPS game that is my favorite to play on PC.</p>
+                    </div>
+                </a>
+                <a href="https://ros-legacy.wiki/" target="_blank" rel="noopener" class="game-card">
+                    <div class="thumb"><img src="image/roslegacy.png" alt="ROS Legacy logo"></div>
+                    <div class="info">
+                        <p class="platform-tag">Mobile / PC</p>
+                        <h3>Rules of Survival</h3>
+                        <p>The game I used to play often.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="wrap">
+            <h2 class="section-title">Contact me</h2>
+            <p class="section-sub">Have a question or a suggestion? Send me a message.</p>
+
+            <div class="contact-box hud">
+                <div class="contact-info">
+                    <h3>Let's talk</h3>
+                    <p>Your message opens in your email app, ready to send to me.</p>
+                    <a href="mailto:angeloacosta@gmail.com"><i class="fa-solid fa-envelope"></i> angeloacosta@gmail.com</a>
+                </div>
+
+                <form class="contact-form" id="contactForm">    
+                    <div>
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone number (optional)</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div>
+                        <label for="suggestion">Suggestion</label>
+                        <input type="text" id="suggestion" name="suggestion" required>
+                    </div>
+                    <div class="full">
+                        <label for="message">Your message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Send message</button>
+                    <p id="formStatus" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer>
+        © 2026 Angelo Acosta. Made with HTML and CSS.
+    </footer>
+
+    <script>
+        // ===== MENU SA CELLPHONE =====
+        const menuBtn = document.getElementById("menuBtn");
+        const navbar = document.getElementById("navbar");
+
+        menuBtn.addEventListener("click", () => {
+            const open = navbar.classList.toggle("open");
+            menuBtn.setAttribute("aria-expanded", open);
+        });
+
+        // isara ang menu kapag may pinindot na link
+        navbar.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => navbar.classList.remove("open"));
+        });
+
+        // ===== ACTIVE NAV LINK HABANG NAG-SCROLL =====
+        const sections = document.querySelectorAll("main section");
+        const navLinks = navbar.querySelectorAll("a");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(a => {
+                        a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
+                    });
+                }
+            });
+        }, { rootMargin: "-45% 0px -50% 0px" });
+
+        sections.forEach(s => observer.observe(s));
+
+        // ===== CONTACT FORM: bubuksan ang email app na may laman na =====
+        document.getElementById("contactForm").addEventListener("submit", e => {
+            e.preventDefault();
+            const f = e.target;
+            const subject = "Portfolio message from " + f.name.value;
+            const body =
+                "Name: " + f.name.value + "\n" +
+                "Email: " + f.email.value + "\n" +
+                "Phone: " + (f.phone.value || "-") + "\n" +
+                "Suggestion: " + f.suggestion.value + "\n\n" +
+                f.message.value;
+
+            window.location.href = "mailto:angeloacosta094@gmail.com" +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+            document.getElementById("formStatus").textContent =
+                "Opening your email app. Press send there to deliver the message.";
+            f.reset();
+        });
+    </script>
+</body>
+</html>
